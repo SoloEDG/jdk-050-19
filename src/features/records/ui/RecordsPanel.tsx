@@ -20,7 +20,7 @@ export function RecordsPanel({ trials, status, save, open, read }: Props) {
       <button className="icon" type="submit" aria-label="保存实验" title="保存实验"><Save size={15}/></button>
     </form>
     {trials.length ? <ul className="trial-list">{trials.map(trial => <li key={trial.id}>
-      <button className="trial-entry" title="重现实验" onClick={() => open(trial)}><Play size={13}/><span>{trial.title}<small>{trial.count} 识别事件 · {trial.marks.length} 标记</small></span></button>
+      <button className="trial-entry" title="重现实验" onClick={() => open(trial)}><Play size={13}/><span>{trial.title}<small>{trial.count} 识别事件 · {trial.marks.length} 标记{trial.study && trial.study.evidence.length ? ` · 散射分析 ${trial.study.evidence.length} 证据` : ''}</small></span></button>
       <button className="icon" aria-label={`下载 ${trial.title}`} title="下载实验记录" onClick={() => downloadTrial(trial)}><Download size={15}/></button>
     </li>)}</ul> : <p className="empty">暂无实验记录</p>}
     <p role="status" className="record-status">{status}</p>

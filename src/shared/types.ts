@@ -18,4 +18,18 @@ export interface Detection {
   id: string; points: Hit[]; charge: Charge; confidence: number; radius: number | null; merged: number
 }
 export interface Mark { id: string; hitKey: string; at: Point; time: number; text: string; configKey: string }
-export interface Trial { version: 1; id: string; title: string; created: string; experiment: Experiment; time: number; marks: Mark[]; count: number }
+
+export type ArmSide = 'front' | 'rear';
+export interface TargetBox { x: number; y: number; half: number }
+export interface ArmEvidence {
+  id: string; arm: ArmSide; hitKey: string; at: Point; time: number;
+  contested: boolean; lockedOut: boolean; merged: number;
+}
+export interface ScatteringStudy {
+  version: 1;
+  target: TargetBox;
+  boxRadius: number;
+  threshold: number;
+  evidence: ArmEvidence[];
+}
+export interface Trial { version: 1; id: string; title: string; created: string; experiment: Experiment; time: number; marks: Mark[]; count: number; study?: ScatteringStudy | null }

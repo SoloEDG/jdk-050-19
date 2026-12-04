@@ -1,11 +1,12 @@
 import { HEIGHT, WIDTH, seeded } from '../../../shared/geometry';
-import type { Detection, FieldConfig, Hit, Mark } from '../../../shared/types';
+import type { Detection, FieldConfig, Hit, Mark, Point } from '../../../shared/types';
+import { drawScatterOverlay, type ScatterOverlay } from '../../scattering/lib/overlay';
 
 const colors = { negative: '#79e8cc', positive: '#f7c783', unclear: '#e6a2c3' };
 const random = seeded(43);
 const grain = Array.from({ length: 2450 }, () => [random() * WIDTH, random() * HEIGHT, random() * 0.33]);
 
-interface Plate { hits: Hit[]; detections: Detection[]; selected: string; time: number; field: FieldConfig; marks: Mark[]; grid: boolean; reconstructed: boolean }
+interface Plate { hits: Hit[]; detections: Detection[]; selected: string; time: number; field: FieldConfig; marks: Mark[]; grid: boolean; reconstructed: boolean; scatter: ScatterOverlay | null; hover?: Point | null }
 
 export function drawPlate(ctx: CanvasRenderingContext2D, plate: Plate) {
   const background = ctx.createRadialGradient(610, 302, 42, 510, 340, 660);
@@ -56,6 +57,7 @@ export function drawPlate(ctx: CanvasRenderingContext2D, plate: Plate) {
   }
   ctx.globalAlpha = 1;
   ctx.shadowBlur = 0;
+  if (plate.scatter) drawScatterOverlay(ctx, plate.scatter);
   ctx.font = '13px monospace';
   ctx.fillStyle = '#add5c8';
   for (const mark of plate.marks) {

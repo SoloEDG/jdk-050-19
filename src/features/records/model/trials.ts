@@ -1,10 +1,10 @@
-import type { Experiment, Mark, Trial } from '../../../shared/types';
+import type { Experiment, Mark, ScatteringStudy, Trial } from '../../../shared/types';
 import { validateTrial } from '../lib/validate';
 
 const key = 'cloud-chamber-jdk-020:v1';
 
-export function makeTrial(title: string, experiment: Experiment, time: number, marks: Mark[], count: number): Trial {
-  return { version: 1, id: crypto.randomUUID(), title, created: new Date().toISOString(), experiment: structuredClone(experiment), time, marks: structuredClone(marks), count };
+export function makeTrial(title: string, experiment: Experiment, time: number, marks: Mark[], count: number, study?: ScatteringStudy | null): Trial {
+  return { version: 1, id: crypto.randomUUID(), title, created: new Date().toISOString(), experiment: structuredClone(experiment), time, marks: structuredClone(marks), count, study: study ? structuredClone(study) : null };
 }
 
 export function readTrials(): { trials: Trial[]; message: string } {
